@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "app": "India ATS Map",
+  "channel": "beta",
+  "prerelease": true,
+  "version": "v4.9.56",
+  "version_number": "4.9.56",
+  "airac": "2026-12-24",
+  "released_at": "2026-12-19T14:31:03Z",
+  "changelog_date": "2026-12-19",
+  "release_url": "https://github.com/sp8996/india-ats-map-releases/releases/tag/v4.9.56",
+  "checksums_url": "https://github.com/sp8996/india-ats-map-releases/releases/download/v4.9.56/SHA256SUMS.txt",
+  "data_bundle": {
+    "filename": "data-beta.js.gz",
+    "url": "https://github.com/sp8996/india-ats-map-releases/releases/download/v4.9.56/data-beta.js.gz",
+    "raw_url": "https://raw.githubusercontent.com/sp8996/india-ats-map-releases/main/data-beta.js.gz",
+    "sha256_gz": "ffd670460d92d1cf53b9b0e5d6f51f9084ef18cdfaaa3ac475e4c440b8eced6c",
+    "sha256_raw": "0b4a5017fcfeac660733839a6339af16119bcbe56a54f01ad467c79ba6592795",
+    "bytes_gz": 409928,
+    "bytes_raw": 1634741
+  },
+  "binaries": {
+    "android_apk": {
+      "filename": "India_ATS_Map_v4.9.56_airac_2026-11-26.apk",
+      "url": "https://github.com/sp8996/india-ats-map-releases/releases/download/v4.9.56/India_ATS_Map_v4.9.56_airac_2026-11-26.apk",
+      "sha256": "c5e1e7205e9dc31b2e92c6990b584cac6f1db1b7ccd2e5174165dd6a8942aa82",
+      "bytes": 788369
+    },
+    "linux_appimage": {
+      "filename": "India_ATS_Map_v4.9.56_x86_64.AppImage",
+      "url": "https://github.com/sp8996/india-ats-map-releases/releases/download/v4.9.56/India_ATS_Map_v4.9.56_x86_64.AppImage",
+      "sha256": "44645f0299d7a82d3fc2202a2331cd1e66308c5e974b976ef5fcf6ee46b6fc1b",
+      "bytes": 1616376
+    },
+    "windows_exe": {
+      "filename": "India_ATS_Map_v4.9.56_x64.exe",
+      "url": "https://github.com/sp8996/india-ats-map-releases/releases/download/v4.9.56/India_ATS_Map_v4.9.56_x64.exe",
+      "sha256": "51db8a57435241a7e48eb8aafef74d091652cba0d9f308c61be802d7c4704e1b",
+      "bytes": 2608128
+    }
+  },
+  "notes_md": "### Phase B Milestone 2 — In-App AIRAC OTA Updater, Auto Pre-Release CI & Landmass Triangulation Fix\n- **In-App Update Checker & `data.js.gz` AIRAC OTA Hot-Swap (`app/index.html`):** Added **Updates & AIRAC OTA** inside **About → Info** supporting **Pre-release (`beta.json`)** and **Stable (`latest.json`)** channels, conditional `ETag` polling, live `ReadableStream` progress bar, Web Crypto **SHA-256** verification, native gzip decompression into `IndexedDB`, 12-dataset schema validation, one-tap **Reset to Bundled** rollback, and direct platform binary downloads (`.apk` / `.AppImage` / `.exe`).\n- **Auto Pre-Release Channel Default (`.github/workflows/publish-public-release.yml`, `scripts/generate_release_manifest.py`):** Automatically publishes `v4.9.*` tags as **Pre-release** (`beta.json` + CORS-safe `data-beta.js.gz`) on `sp8996/india-ats-map-releases` while promoting `v5.*` (or manual `stable`) to full Stable releases (`latest.json` + `data.js.gz`).\n- **WebGL2 Landmass Triangulation Fix (`data/india.json`, `data/sua.json`):** Resolved 4 self-intersecting rings in `data/india.json` (eliminating the untriangulated grey triangle wedge along the India–Nepal border north of `TRA716(C)`/`TRA718(A)`) and cleaned `VER203E` in `data/sua.json` — achieving **0 WebGL2 ear-clipping bailouts** across all layers."
+}

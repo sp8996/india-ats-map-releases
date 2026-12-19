@@ -1,0 +1,4 @@
+ffd670460d92d1cf53b9b0e5d6f51f9084ef18cdfaaa3ac475e4c440b8eced6c  data-beta.js.gz
+c5e1e7205e9dc31b2e92c6990b584cac6f1db1b7ccd2e5174165dd6a8942aa82  India_ATS_Map_v4.9.56_airac_2026-11-26.apk
+44645f0299d7a82d3fc2202a2331cd1e66308c5e974b976ef5fcf6ee46b6fc1b  India_ATS_Map_v4.9.56_x86_64.AppImage
+51db8a57435241a7e48eb8aafef74d091652cba0d9f308c61be802d7c4704e1b  India_ATS_Map_v4.9.56_x64.exe
