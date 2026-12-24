@@ -3,43 +3,43 @@
   "app": "India ATS Map",
   "channel": "beta",
   "prerelease": true,
-  "version": "v4.9.91",
-  "version_number": "4.9.91",
+  "version": "v4.9.92",
+  "version_number": "4.9.92",
   "airac": "2026-12-24",
-  "released_at": "2026-12-24T10:05:09Z",
+  "released_at": "2026-12-24T18:01:41Z",
   "changelog_date": "2026-12-24",
-  "release_url": "https://github.com/sp8996/india-ats-map-releases/releases/tag/v4.9.91",
-  "checksums_url": "https://github.com/sp8996/india-ats-map-releases/releases/download/v4.9.91/SHA256SUMS.txt",
+  "release_url": "https://github.com/sp8996/india-ats-map-releases/releases/tag/v4.9.92",
+  "checksums_url": "https://github.com/sp8996/india-ats-map-releases/releases/download/v4.9.92/SHA256SUMS.txt",
   "data_bundle": {
     "filename": "data-beta.js.gz",
-    "url": "https://github.com/sp8996/india-ats-map-releases/releases/download/v4.9.91/data-beta.js.gz",
+    "url": "https://github.com/sp8996/india-ats-map-releases/releases/download/v4.9.92/data-beta.js.gz",
     "raw_url": "https://raw.githubusercontent.com/sp8996/india-ats-map-releases/main/data-beta.js.gz",
-    "sha256_gz": "162494622ffe9da9e1a9a9fbdb586d0746a2eeda529b5dc5bbd6046bae5d9e97",
-    "sha256_raw": "56bb9747eb7e10da4cc5af246a22f0b8140a097c79dbc9470f67d28d4deda5c2",
-    "bytes_gz": 737616,
-    "bytes_raw": 2666176
+    "sha256_gz": "ddab44ba3ff250cb0c6fc69aa9d38154e8bd7903291da170e287e9707057a56a",
+    "sha256_raw": "197223f4762b63aedc2794ef756b55aa3809fdf9e64d847f04a4d5e91ca5b66f",
+    "bytes_gz": 737716,
+    "bytes_raw": 2666421
   },
   "binaries": {
     "android_apk": {
-      "filename": "India_ATS_Map_v4.9.91_android.apk",
-      "url": "https://github.com/sp8996/india-ats-map-releases/releases/download/v4.9.91/India_ATS_Map_v4.9.91_android.apk",
-      "sha256": "09028ecb74bea3a39b287d87ff490685419b7691c2c8cc008d3f8b1626148309",
-      "bytes": 1214353
+      "filename": "India_ATS_Map_v4.9.92_android.apk",
+      "url": "https://github.com/sp8996/india-ats-map-releases/releases/download/v4.9.92/India_ATS_Map_v4.9.92_android.apk",
+      "sha256": "a8cefca26e97a731752baf565ee4622eea337c49c52cd034f8fd90928fb0c188",
+      "bytes": 1222545
     },
     "linux_appimage": {
-      "filename": "India_ATS_Map_v4.9.91_x86_64.AppImage",
-      "url": "https://github.com/sp8996/india-ats-map-releases/releases/download/v4.9.91/India_ATS_Map_v4.9.91_x86_64.AppImage",
-      "sha256": "f4b21a40b846d2c4b8c19401b85bcd5fe19afed3cea95c88fe43c4d9d477492e",
-      "bytes": 2038264
+      "filename": "India_ATS_Map_v4.9.92_x86_64.AppImage",
+      "url": "https://github.com/sp8996/india-ats-map-releases/releases/download/v4.9.92/India_ATS_Map_v4.9.92_x86_64.AppImage",
+      "sha256": "cfd937b314e1d0d5ddad0ab453a0189e45b7cd9e756937270696a36f48deb90f",
+      "bytes": 2042360
     },
     "windows_exe": {
-      "filename": "India_ATS_Map_v4.9.91_x64.exe",
-      "url": "https://github.com/sp8996/india-ats-map-releases/releases/download/v4.9.91/India_ATS_Map_v4.9.91_x64.exe",
-      "sha256": "094d3b54d3bfb8327193400d0ccf395c03f255dbe49042989ef215af08ead9bd",
-      "bytes": 3893248
+      "filename": "India_ATS_Map_v4.9.92_x64.exe",
+      "url": "https://github.com/sp8996/india-ats-map-releases/releases/download/v4.9.92/India_ATS_Map_v4.9.92_x64.exe",
+      "sha256": "acf4e7d2ac47c28065a93d430b063eb1306661033e2336cbb52c35aa1a747b23",
+      "bytes": 3917824
     }
   },
-  "notes_md": "(OTA Supply-Chain Trust, Android APK SHA-256 Verification & AIRAC Staleness Indicator)\n\n- **Native Android APK SHA-256 Verification (`scripts/build_apk.py`, `app/index.html`):** Updated `AndroidBridge.downloadApk()` to hash downloaded APK bytes via `MessageDigest(\"SHA-256\")`, delete tampered files on mismatch, and abort before `launchApkInstaller()`. Frontend now fails closed if `bin.sha256` is missing from the release manifest.\n- **Ed25519 OTA Manifest Signing Infrastructure (`scripts/generate_release_manifest.py`, `publish-public-release.yml`, `app/index.html`):** Added canonical Ed25519 manifest signing (`sig_ed25519`, `sig_key_id`) via `OTA_SIGNING_PRIVATE_KEY` and client-side WebCrypto `verifyManifestSig(m)` verification ready for pinned key activation (`OTA_PUBKEY_HEX`).\n- **Tier 1 Security & Aviation Safety Hardening (`app/index.html`, `README.md`):** Escaped quotes in `esc()` + enforced `https://` via `safeHttpsUrl()`, added pure-JS SHA-256 fallback with fail-closed OTA checks, enforced strict DMS `< 60` bounds across `parseCoordEntry()` and `parseNotamBulk()`, deepened `validateBundleObj()`, raised IndexedDB boot timeout to `500 ms`, and updated `README.md` to ICAO India LCC.\n- **AIRAC 28-Day Staleness Indicator (`app/index.html`):** Added a subtle amber `AIRAC +Xd` pill inside the top-center UTC clock whenever bundled `meta.airac_date` exceeds 28 days old (stays hidden while current).\n- **True CI `data.js` Parity Check (`scripts/verify_data_parity.py`, `ci-tests.yml`):** Replaced the silent CI rebuild with a 12-dataset parity check comparing committed `app/data.js` against `data/*.json`.",
+  "notes_md": "(FPL vs. Active Custom NOTAM Conflict Detection & Pure-JS Ed25519 OTA Fallback)\n\n- **FPL vs. Active Custom NOTAM Conflict Detection (`app/index.html`):** Extended the Field 15 FPL conflict scanner and vertical profile (`scanRouteIntersections()`, `drawFplProfile()`, `renderFplAnalysis()`) to scan active (`ACT`/`PERM`) and upcoming (`T-hh:mm`) Airspace Builder / NOTAM polygons, circles, VOR/DME sectors, and corridors alongside static AIP SUAs. Added geodesic leg sampling (`gcDest`), exact segment-vs-polygon-edge crossing (`fplSegHitsPoly`) so narrow NOTAMs between sample points are never skipped, modeled climb/cruise/descent altitude checks (`CLB/DES` vs. `CRUISE`), top-priority conflict chips with click-to-focus (`__abFocusItem`), and live reactivity whenever custom NOTAMs change.\n- **Pure-JS Ed25519 OTA Fallback & Deep Canonical JSON (`app/index.html`):** Added an RFC 8032 pure-JS Ed25519 verifier (`ed25519VerifyPure` + pure-JS SHA-512) fallback inside `verifyManifestSig()` so pinned Ed25519 manifest verification works seamlessly on `file://` Linux AppImage (WebKitGTK 6.0) and older Android WebViews without weakening fail-closed security. Upgraded `canonicalManifestJson()` to recursive deep key-sorting and escaped `vTag` on FPL conflict chips.\n- **AIRAC Staleness Rollover & Layer 2 Tests (`app/index.html`, `tests/test_static_and_policy.py`):** Wired `updateAiracStaleBadge()` to UTC midnight rollover and added automated Node.js unit tests verifying RFC 8032 Ed25519 test vectors, deep canonical JSON, tiny-NOTAM segment crossing, climb/descent conflict detection, and upcoming NOTAM handling.",
   "sig_key_id": "v1",
-  "sig_ed25519": "6a22fc8b2985f3b667cc099371f65ef1fdaa08607e1d3b9ab2bbc904e801f5bbffee31be82aca5267df623906c809896677de5a33764c0ed192dc40972841d01"
+  "sig_ed25519": "08087581243daa046ea63984873602ff65f38c21ffafac719de2eed4b1a08578941b03a533abee012b074894c611a94ef11ce80860759bd01a674b542dd66900"
 }
